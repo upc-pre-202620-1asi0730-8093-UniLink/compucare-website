@@ -108,7 +108,7 @@ const originalGo=go;go=function(id){originalGo(id);localizeDOM()};
 const originalMessage=message;message=function(text,error=false){originalMessage(text,error);localizeDOM()};
 [...document.getElementById('role').options].forEach(o=>o.value=o.textContent);
 const requestedLang=new URLSearchParams(location.search).get('lang');if(['es','en'].includes(requestedLang)){try{localStorage.setItem('compucare-language',requestedLang)}catch(e){}lang=requestedLang}
-try{lang=localStorage.getItem('compucare-language')==='es'?'es':'en'}catch(e){}
+if(!['es','en'].includes(requestedLang)){try{lang=localStorage.getItem('compucare-language')==='es'?'es':'en'}catch(e){}}
 document.getElementById('year').textContent=new Date().getFullYear();
 refreshLang();
 
