@@ -93,7 +93,7 @@ const tr=new Map([
 ['La cotización ya fue decidida. Reinicia la demo para probar otro resultado.','This quotation has already been decided. Reset the demo to try again.'],
 ['Aprobación registrada por S/ 210.00. Adicional autorizado.','Approval recorded for S/ 210.00. Additional work authorized.'],
 ['Rechazo registrado. No se autoriza el trabajo adicional.','Rejection recorded. Additional work is not authorized.'],
-['UniLink · Prototipo académico con datos ficticios. No procesa pagos ni crea cuentas reales.','UniLink · Academic prototype with fictional data. No real payments or accounts.']
+['UniLink · Prototipo académico con datos ficticios. Los pagos usan solo el modo de prueba de Stripe con tarjetas de prueba.','UniLink · Academic prototype with fictional data. Payments use Stripe test mode with test cards only.']
 ]);
 screens.forEach((s,i)=>{tr.set(s[1],enScreens[i][0]);s[3].forEach((pair,j)=>{tr.set(pair[0],enScreens[i][1][j][0]);tr.set(pair[1],enScreens[i][1][j][1]);});});
 function translateText(s){return tr.get(s)??s}
